@@ -1,0 +1,58 @@
+---
+layout: layouts/base.njk
+bodyClass: is-article
+---
+{%- set fmt = format | formatInfo -%}
+<article class="article wrap fmt--{{ fmt.slug }}">
+  <header class="article__head">
+    <p class="meta">
+      <a href="/in-practice/">{{ site.publication }}</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a class="format-tag" href="/in-practice/{{ fmt.slug }}/">{{ fmt.name }}</a>
+      {%- if sample %} <span class="sample-tag">Sample</span>{% endif %}
+    </p>
+    <h1 class="article__title">{{ title }}</h1>
+    {% if summary %}<p class="article__dek">{{ summary }}</p>{% endif %}
+    <div class="byline">
+      <ul class="authors">
+        {%- for a in authors %}
+        <li><span class="author">{{ a.name }}</span>{% if a.affiliation %}<span class="affil">{{ a.affiliation }}</span>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+      <p class="meta">{% if country %}<a class="place" href="/#where-{{ country | lower }}">{% if place %}{{ place }}, {% endif %}{{ country | countryName }}</a> <span class="sep" aria-hidden="true">·</span> {% endif %}Published <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time> <span class="sep" aria-hidden="true">·</span> Editorially reviewed</p>
+    </div>
+    {% if sample %}<p class="sample-note">This is a sample entry made for the design preview. The text is illustrative and does not describe real work, people, or institutions.</p>{% endif %}
+  </header>
+
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+
+  <footer class="article__foot">
+    <section class="citation" aria-labelledby="cite-h">
+      <h2 id="cite-h">Suggested citation</h2>
+      <p id="cite-text">{{ citationText }} Available from: <span class="cite-url"{% if not site.url %} data-relative{% endif %}>{{ site.url }}{{ page.url }}</span></p>
+      <button class="btn btn--quiet" type="button" data-copy="cite-text" hidden>Copy citation</button>
+    </section>
+    {% include "partials/alerts.njk" %}
+    <p class="meta"><a href="/in-practice/{{ fmt.slug }}/">More {{ fmt.name }} reports</a> <span class="sep" aria-hidden="true">·</span> <a href="/in-practice/submit/">Submit a report</a></p>
+  </footer>
+</article>
+<script>
+{
+  const el = document.getElementById("cite-text");
+  // Until a site address is set in src/_data/site.json, show the address this page is viewed at.
+  const u = document.querySelector(".cite-url[data-relative]");
+  if (u && /^https?:/.test(location.protocol)) u.textContent = location.href.split("#")[0];
+  const btn = document.querySelector("[data-copy]");
+  if (btn && navigator.clipboard) {
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      navigator.clipboard.writeText(el.textContent.trim()).then(
+        () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy citation"), 2000); },
+        () => { btn.hidden = true; }
+      );
+    });
+  }
+}
+</script>

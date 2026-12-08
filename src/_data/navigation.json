@@ -1,0 +1,9 @@
+{
+  "_note": "Top-level sections. To launch a future section, set \"live\": true. Order here is the order in the header.",
+  "sections": [
+    { "label": "Simulation in Practice", "url": "/in-practice/", "live": true },
+    { "label": "Funding Guide", "url": "/funding/", "live": false },
+    { "label": "Case Bank", "url": "/cases/", "live": false },
+    { "label": "About", "url": "/about/", "live": true }
+  ]
+}

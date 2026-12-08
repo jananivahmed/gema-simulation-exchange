@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+title: Practice reports
+pagination:
+  data: archivePages
+  size: 1
+  alias: current
+permalink: "/in-practice/{% if current.slug %}{{ current.slug }}/{% endif %}"
+eleventyComputed:
+  title: "{% if current.slug %}{{ current.name }} · {% endif %}Practice reports"
+---
+{%- if current.slug %}{% set list = collections.reports | byFormat(current.slug) %}{% else %}{% set list = collections.reports %}{% endif %}
+<div class="wrap section">
+  <header class="page-head">
+    <p class="kicker"><a href="/in-practice/">{{ site.publication }}</a></p>
+    <h1>{% if current.slug %}{{ current.name }}{% else %}Practice reports{% endif %}</h1>
+    <p class="lede">{% if current.slug %}{{ current.short }}{% else %}Editorially reviewed, firsthand reports from emergency care educators, newest first.{% endif %}</p>
+  </header>
+
+  <nav class="filters" aria-label="Filter by submission format">
+    <ul>
+      {%- for p in archivePages %}
+      <li{% if p.slug %} class="fmt--{{ p.slug }}"{% endif %}><a href="/in-practice/{% if p.slug %}{{ p.slug }}/{% endif %}"{% if p.slug == current.slug %} aria-current="page"{% endif %}>{% if p.slug %}<span class="dot" aria-hidden="true"></span>{% endif %}{{ p.name if p.slug else "All formats" }} <span class="count">{{ (collections.reports | byFormat(p.slug)).length if p.slug else collections.reports.length }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+
+  {%- if list.length %}
+  <div class="cards cards--list">
+    {%- for item in list %}{% include "partials/report-card.njk" %}{% endfor %}
+  </div>
+  {%- else %}
+  <p class="empty">No {{ current.name }} reports have been published yet. <a href="/in-practice/submit/#{{ current.slug }}">Read the guidance for this format</a>.</p>
+  {%- endif %}
+</div>

@@ -1,0 +1,51 @@
+---
+layout: layouts/base.njk
+title: Submit a report
+permalink: /in-practice/submit/
+---
+<div class="wrap section narrow">
+  <header class="page-head">
+    <p class="kicker"><a href="/in-practice/">{{ site.publication }}</a></p>
+    <h1>Submit a report</h1>
+    <p class="lede">If you have run a simulation, built a tool, or changed how you teach, and something about it would help another educator, we would like to read about it. Choose the format that fits what you want to share.</p>
+  </header>
+
+  {% include "partials/submissions-status.njk" %}
+
+  <h2>Choose a format</h2>
+  <div class="table-wrap">
+    <table class="formats-table">
+      <caption class="visually-hidden">The three submission formats</caption>
+      <thead><tr><th scope="col">Format</th><th scope="col">Suggested length</th><th scope="col">What you contribute</th></tr></thead>
+      <tbody>
+        {%- for f in formats %}
+        <tr id="{{ f.slug }}">
+          <th scope="row">{{ f.name }}</th>
+          <td class="nowrap" data-label="Suggested length">{{ f.length }}</td>
+          <td data-label="What you contribute">{{ f.contribution }}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p>Word counts apply to the main text. You may also include photos, diagrams, or teaching materials such as cue cards, checklists, or build instructions. Each image should have a short caption explaining what it shows.</p>
+  <p>A Case in Practice report stands on its own. You do not need to provide a downloadable case file to submit one.</p>
+
+  <h2>What to include, whatever the format</h2>
+  <ul class="checklist">
+    <li>What you taught, and to whom</li>
+    <li>What shaped your decisions, such as your learners, setting, or resources</li>
+    <li>What worked well</li>
+    <li>What was challenging</li>
+    <li>One lesson you would share with another educator</li>
+  </ul>
+  <p>Write in the first person, as you would describe the session to a colleague. Please remove any information that could identify patients or learners, and include photos of people only with their permission.</p>
+
+  <h2>How reports are editorially reviewed</h2>
+  <ol class="steps">
+    <li><strong>You submit a draft.</strong> Send your report in the format you chose, with any images and captions.</li>
+    <li><strong>The working group gives editorial feedback.</strong> Members of the {{ site.group }} read your draft and suggest changes to make it clear and useful to other educators.</li>
+    <li><strong>You review the revisions.</strong> Nothing is published until you have seen and agreed to the edited version.</li>
+    <li><strong>Accepted reports are published.</strong> Your report appears on the {{ site.name }} website with author credit and a suggested citation.</li>
+  </ol>
+</div>

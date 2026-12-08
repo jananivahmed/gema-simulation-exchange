@@ -1,0 +1,61 @@
+---
+layout: layouts/base.njk
+title: About
+permalink: /about/
+---
+{%- set shownMembers = [] -%}
+{%- for m in about.members %}{% if not m.placeholder or site.previewMode %}{% set shownMembers = (shownMembers.push(m), shownMembers) %}{% endif %}{% endfor -%}
+<div class="wrap section about">
+  <header class="page-head">
+    {% if site.previewMode %}<p class="draft-flag">Draft page. Wording and member details are for review.</p>{% endif %}
+    <h1>About the {{ site.group }}</h1>
+    <p class="lede">The {{ site.group }} brings together emergency care educators who teach with simulation in many different clinical, educational, and geographic settings. We believe the practical knowledge educators build in their own settings is worth sharing, and that simulation in global emergency care gets better when we build on one another’s work.</p>
+  </header>
+
+  <h2>Our goals</h2>
+  <ol class="goal-bars">
+    <li>
+      <h3>Create space for educators to share their experiences</h3>
+      <p>Much of what makes a simulation work is learned by running it: how a scenario was adapted for the learners in the room, what a low-cost trainer taught, or how a facilitator worked around missing equipment. We want to give educators a place to describe that work in their own words so that others can learn from it.</p>
+      <p><a href="/in-practice/">{{ site.publication }}</a> is the first step. It publishes short, editorially reviewed reports written by educators about simulations they have run.</p>
+    </li>
+    <li>
+      <h3>Help educators find funding for simulation</h3>
+      <p>Funding for equipment, training, and time is often what decides whether a simulation program can start or continue. We plan to gather funding opportunities that are open to simulation educators and make them easier to find.</p>
+      <p class="meta">Planned: a searchable Funding Guide.</p>
+    </li>
+    <li>
+      <h3>Advance the science of simulation in global emergency care</h3>
+      <p>We want educators to be able to build on one another’s work rather than start from scratch. Sharing cases, tools, and lessons openly, with clear credit to their authors, helps the field learn what works across different settings.</p>
+      <p class="meta">Planned: a Case Bank of complete simulation cases that educators can download and run.</p>
+    </li>
+  </ol>
+
+  <h2>Working group members</h2>
+  {%- if shownMembers.length %}
+  <ul class="members">
+    {%- for m in shownMembers %}
+    <li class="member">
+      <span class="monogram" aria-hidden="true">{{ m.name | initials }}</span>
+      <span class="member__name">{{ m.name }}</span>
+      {%- if m.role %}<span class="member__role">{{ m.role }}</span>{% endif %}
+      {%- if m.affiliation or m.country %}<span class="affil">{{ m.affiliation }}{% if m.affiliation and m.country %}, {% endif %}{{ m.country }}</span>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p>Working group members will be listed here.</p>
+  {%- endif %}
+
+  <h2>Get involved</h2>
+  <ul class="checklist">
+    <li><a href="/in-practice/submit/">Submit a report</a> about a simulation you have run, a tool you built, or a teaching adaptation you tried.</li>
+    <li><a href="/in-practice/">Read the reports</a> and follow new ones through the <a href="/feed.xml">news feed</a>.</li>
+  </ul>
+
+  {%- if about.logos.length %}
+  <ul class="logos" aria-label="Organizations">
+    {%- for l in about.logos %}<li><img src="/images/logos/{{ l.file }}" alt="{{ l.name }}"></li>{% endfor %}
+  </ul>
+  {%- endif %}
+</div>

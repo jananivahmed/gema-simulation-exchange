@@ -1,0 +1,30 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+{%- set base = site.url -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"{% if base %} xml:base="{{ base }}/"{% endif %}>
+  <title>{{ site.publication }}</title>
+  <subtitle>{{ site.description }}</subtitle>
+  <link href="{{ base }}/feed.xml" rel="self"/>
+  <link href="{{ base }}/in-practice/"/>
+  <id>{{ base }}/in-practice/</id>
+  <updated>{% if collections.reports.length %}{{ collections.reports[0].date.toISOString() }}{% else %}{{ buildTime }}{% endif %}</updated>
+  {%- for item in collections.reports | head(20) %}
+  {%- set fmt = item.data.format | formatInfo %}
+  <entry>
+    <title>{{ item.data.title }}</title>
+    <link href="{{ base }}{{ item.url }}"/>
+    <id>{{ base }}{{ item.url }}</id>
+    <published>{{ item.date.toISOString() }}</published>
+    <updated>{{ item.date.toISOString() }}</updated>
+    {%- for a in item.data.authors %}
+    <author><name>{{ a.name }}</name></author>
+    {%- endfor %}
+    <category term="{{ fmt.slug }}" label="{{ fmt.name }}"/>
+    <summary>{{ item.data.summary }}</summary>
+    <content type="html">{{ item.content | absoluteLinks(base) }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

@@ -1,0 +1,14 @@
+<aside class="alerts" aria-labelledby="alerts-h-{{ page.fileSlug or 'home' }}">
+  <div>
+    <h2 id="alerts-h-{{ page.fileSlug or 'home' }}">Get new reports as they are published</h2>
+    {%- if site.alerts.signupUrl %}
+    <p>Sign up to receive an email when a new report is published{% if site.alerts.serviceName %} (sent by {{ site.alerts.serviceName }}){% endif %}. You can unsubscribe at any time.</p>
+    {%- else %}
+    <p>Email alerts are not available yet. You can follow new reports now in any feed reader using the news feed.</p>
+    {%- endif %}
+  </div>
+  <p class="actions">
+    {%- if site.alerts.signupUrl %}<a class="btn btn--primary" href="{{ site.alerts.signupUrl }}">Sign up for email alerts</a>{% endif %}
+    <a class="btn btn--quiet" href="/feed.xml">News feed</a>
+  </p>
+</aside>

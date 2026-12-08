@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" font-family="Arial, Helvetica, sans-serif" font-size="15">
+  <rect width="480" height="360" fill="#ffffff"/>
+  <!-- skin and foam -->
+  <rect x="40" y="70" width="230" height="220" rx="26" fill="#efe6dc" stroke="#8a7a6a" stroke-width="2"/>
+  <rect x="58" y="88" width="194" height="184" rx="18" fill="#f6efe2" stroke="#b9a891" stroke-width="2" stroke-dasharray="6 5"/>
+  <!-- trachea tube -->
+  <rect x="120" y="40" width="70" height="280" rx="10" fill="#d9e6ea" stroke="#3f5f69" stroke-width="2.5"/>
+  <g stroke="#3f5f69" stroke-width="1.5" opacity=".6">
+    <line x1="120" y1="70" x2="190" y2="70"/><line x1="120" y1="95" x2="190" y2="95"/>
+    <line x1="120" y1="225" x2="190" y2="225"/><line x1="120" y1="250" x2="190" y2="250"/><line x1="120" y1="275" x2="190" y2="275"/><line x1="120" y1="300" x2="190" y2="300"/>
+  </g>
+  <!-- membrane window -->
+  <rect x="116" y="118" width="78" height="34" fill="#bd632f" opacity=".9"/>
+  <!-- cricoid ring -->
+  <rect x="110" y="160" width="90" height="34" rx="8" fill="#5b7c86" stroke="#2c434a" stroke-width="2"/>
+  <!-- leader lines and labels -->
+  <g stroke="#1d1d1b" stroke-width="1.2" fill="none">
+    <path d="M194 135 H300"/><path d="M200 177 H300"/><path d="M190 255 H300"/><path d="M252 100 L300 60"/><path d="M268 230 L300 300"/>
+  </g>
+  <g fill="#1d1d1b">
+    <text x="306" y="64">Fabric skin</text>
+    <text x="306" y="139" font-weight="700">Tape membrane</text>
+    <text x="306" y="157" font-size="13" fill="#555">replaced each learner</text>
+    <text x="306" y="181">Firm hose ring</text>
+    <text x="306" y="199" font-size="13" fill="#555">cricoid cartilage</text>
+    <text x="306" y="259">Corrugated tubing</text>
+    <text x="306" y="277" font-size="13" fill="#555">trachea</text>
+    <text x="306" y="304">Craft foam</text>
+  </g>
+</svg>

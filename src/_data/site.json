@@ -1,0 +1,22 @@
+{
+  "name": "GEMA Simulation Exchange",
+  "publication": "GEMA Simulation in Practice",
+  "group": "GEMA Simulation Working Group",
+  "logo": {
+    "file": "/images/logos/gema-logo.webp",
+    "width": 525,
+    "height": 162
+  },
+  "description": "Firsthand reports from emergency care educators about the simulations they run.",
+  "url": "https://jananivahmed.github.io/gema-simulation-exchange",
+  "language": "en",
+  "previewMode": true,
+  "submissions": {
+    "email": "",
+    "formUrl": ""
+  },
+  "alerts": {
+    "signupUrl": "",
+    "serviceName": ""
+  }
+}

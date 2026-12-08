@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title and page.url != "/" %}{{ title }} · {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ summary or site.description }}">
+  {% if site.previewMode %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/atom+xml" title="{{ site.publication }}: new reports" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="{{ bodyClass }}">
+  <a class="skip" href="#main">Skip to content</a>
+  {% if site.previewMode %}
+  <div class="preview-bar" role="note">Design preview. Entries marked “Sample” are illustrative and will not appear at launch.</div>
+  {% endif %}
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="site-name" href="/">{% if site.logo %}<img class="site-logo" src="{{ site.logo.file }}" width="{{ site.logo.width }}" height="{{ site.logo.height }}" alt="GEMA"><span class="site-name__rest">Simulation Exchange</span>{% else %}{{ site.name }}{% endif %}</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          {%- for s in navigation.sections %}{% if s.live %}
+          <li><a href="{{ s.url }}"{% if page.url.startsWith(s.url) %} aria-current="{{ 'page' if page.url == s.url else 'true' }}"{% endif %}>{{ s.label }}</a></li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>{{ site.name }}</strong> is published by the {{ site.group }}. {{ site.publication }} reports are editorially reviewed.</p>
+      <ul class="footer-links">
+        <li><a href="/in-practice/">All reports</a></li>
+        <li><a href="/in-practice/submit/">Submit a report</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

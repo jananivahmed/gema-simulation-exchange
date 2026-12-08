@@ -1,0 +1,111 @@
+---
+layout: layouts/base.njk
+title: GEMA Simulation in Practice
+bodyClass: is-home
+---
+<section class="masthead">
+  <div class="wrap masthead__grid">
+    <div>
+      <p class="kicker">A publication of {{ site.name }}</p>
+      <h1 class="masthead__title">{{ site.publication }}</h1>
+      <p class="masthead__intro">GEMA Simulation in Practice publishes firsthand accounts from emergency care educators about simulations they have run, the decisions that shaped them, and what they learned from teaching them.</p>
+      <p class="actions">
+        <a class="btn btn--primary" href="/in-practice/">Read the reports</a>
+        <a class="btn" href="/in-practice/submit/">Submit a report</a>
+      </p>
+    </div>
+    {%- set latest = collections.reports | first %}
+    {%- if latest %}
+    {%- set lfmt = latest.data.format | formatInfo %}
+    <aside class="masthead__latest" aria-label="Latest report">
+      <p class="kicker">Latest report</p>
+      <a href="{{ latest.url }}">{{ latest.data.title }}</a>
+      <p class="meta">{{ lfmt.name }} · <time datetime="{{ latest.date | isoDate }}">{{ latest.date | readableDate }}</time></p>
+    </aside>
+    {%- endif %}
+  </div>
+  {%- set places = collections.reports | reportsByCountry %}
+  {%- if places.length %}
+  <div class="wrap worldmap" data-worldmap>
+    <h2 class="worldmap__title">Where the reports come from</h2>
+    {% worldMap collections.reports %}
+    <div class="worldmap__panel" data-panel aria-live="polite">
+      <p class="worldmap__hint">Select a pin to see the reports from that country.</p>
+    </div>
+    <details class="worldmap__list">
+      <summary>All reports by country</summary>
+      <ul>
+        {%- for g in places %}
+        <li id="where-{{ g.code | lower }}" data-country="{{ g.code | lower }}">
+          <h3>{{ g.name }}</h3>
+          <ul>
+            {%- for item in g.items %}
+            {%- set f = item.data.format | formatInfo %}
+            <li><span class="worldmap__fmt">{{ f.name }}</span> <a href="{{ item.url }}">{{ item.data.title }}</a></li>
+            {%- endfor %}
+          </ul>
+        </li>
+        {%- endfor %}
+      </ul>
+    </details>
+  </div>
+  {%- endif %}
+</section>
+
+<section class="wrap section" aria-labelledby="recent-h">
+  <div class="section__head">
+    <h2 id="recent-h">Recent reports</h2>
+    <a class="more" href="/in-practice/">All reports</a>
+  </div>
+  {%- set recent = collections.reports | head(6) %}
+  {%- if recent.length %}
+  <div class="cards">
+    {%- for item in recent %}{% include "partials/report-card.njk" %}{% endfor %}
+  </div>
+  {%- else %}
+  <p class="empty">The first reports are in editorial review and will appear here when published.</p>
+  {%- endif %}
+</section>
+
+<div class="wrap">{% include "partials/alerts.njk" %}</div>
+
+<section class="formats-band" aria-labelledby="formats-h">
+  <div class="wrap">
+    <h2 id="formats-h">Three ways to share your work</h2>
+    <ul class="format-list">
+      {%- for f in formats %}
+      <li class="fmt--{{ f.slug }}">
+        <h3><a href="/in-practice/submit/#{{ f.slug }}">{{ f.name }}</a></h3>
+        <p>{{ f.short }}</p>
+        <p class="meta">{{ f.length }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p><a class="more" href="/in-practice/submit/">How to submit a report</a></p>
+  </div>
+</section>
+
+<script>
+// World map: a pin shows its country's reports under the map instead of jumping to the list.
+(() => {
+  const map = document.querySelector("[data-worldmap]");
+  if (!map) return;
+  const panel = map.querySelector("[data-panel]");
+  const show = (code) => {
+    const pin = map.querySelector(`.worldmap__pin[data-country="${code}"]`);
+    const entry = map.querySelector(`.worldmap__list li[data-country="${code}"]`);
+    if (!pin || !entry) return false;
+    map.querySelectorAll(".worldmap__pin[aria-current]").forEach((p) => p.removeAttribute("aria-current"));
+    pin.setAttribute("aria-current", "true");
+    panel.innerHTML = entry.innerHTML;
+    return true;
+  };
+  map.addEventListener("click", (e) => {
+    const pin = e.target.closest(".worldmap__pin");
+    if (pin && show(pin.dataset.country)) e.preventDefault();
+  });
+  // Arriving from a report's country link (/#where-ug): show that country's reports.
+  const m = location.hash.match(/^#where-([a-z]{2})$/);
+  if (m && show(m[1])) map.scrollIntoView();
+})();
+</script>

@@ -1,0 +1,9 @@
+{%- if site.submissions.formUrl %}
+<p><a class="btn btn--primary" href="{{ site.submissions.formUrl }}">Open the submission form</a></p>
+{%- elif site.submissions.email %}
+<p>Send your draft and any images to <a href="mailto:{{ site.submissions.email }}">{{ site.submissions.email }}</a>.</p>
+{%- else %}
+<div class="notice" role="status">
+  <p><strong>Submissions have not opened yet.</strong> You are welcome to start drafting with the guidance on this page. The submission address will be posted here when the series opens.</p>
+</div>
+{%- endif %}

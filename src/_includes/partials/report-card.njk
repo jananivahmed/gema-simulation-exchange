@@ -1,0 +1,10 @@
+{%- set fmt = item.data.format | formatInfo -%}
+<article class="card card--{{ fmt.slug }}">
+  <p class="meta">
+    <a class="format-tag" href="/in-practice/{{ fmt.slug }}/">{{ fmt.name }}</a>
+    {%- if item.data.sample %} <span class="sample-tag">Sample</span>{% endif %}
+  </p>
+  <h3 class="card__title"><a href="{{ item.url }}">{{ item.data.title }}</a></h3>
+  <p class="card__summary">{{ item.data.summary }}</p>
+  <p class="meta card__authors">{{ item.data.authors | authorNames }}<br><time datetime="{{ item.date | isoDate }}">{{ item.date | readableDate }}</time></p>
+</article>

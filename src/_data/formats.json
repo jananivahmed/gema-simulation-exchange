@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "simulation-innovations",
+    "name": "Simulation Innovations",
+    "length": "400–700 words",
+    "short": "A practical tool you created and used.",
+    "contribution": "Describe a practical tool you created and used. For a procedural trainer, include what learners practiced, materials and local costs, how to build it, and what you discovered when learners used it."
+  },
+  {
+    "slug": "case-in-practice",
+    "name": "Case in Practice",
+    "length": "700–1,000 words",
+    "short": "A simulation case you ran and what happened.",
+    "contribution": "Describe a simulation case you ran. Explain who the learners were, what you wanted them to recognize or do, one or two decisions that shaped the scenario, and what happened during the session."
+  },
+  {
+    "slug": "teaching-adaptations",
+    "name": "Teaching Adaptations",
+    "length": "500–800 words",
+    "short": "A teaching challenge, an adjustment, and what you observed.",
+    "contribution": "Describe a specific teaching or facilitation challenge, an adjustment you tried, and what you observed. For example, how did you communicate changing vital signs without a monitor, which cues did learners pick up, and what did you adjust on the next run?"
+  }
+]

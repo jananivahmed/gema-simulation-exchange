@@ -1,0 +1,47 @@
+{
+  "_note": "Working group members are listed on the About page in this order. Replace each placeholder with a real entry and delete \"placeholder\": true. Placeholders are only shown while previewMode is true in site.json. Fields: name, role (optional, shown under the name), affiliation (optional), country (optional). Logo files go in src/images/logos/.",
+  "members": [
+    {
+      "name": "Member name",
+      "affiliation": "Institution",
+      "country": "Country",
+      "placeholder": true
+    },
+    {
+      "name": "Member name",
+      "affiliation": "Institution",
+      "country": "Country",
+      "placeholder": true
+    },
+    {
+      "name": "Member name",
+      "affiliation": "Institution",
+      "country": "Country",
+      "placeholder": true
+    },
+    {
+      "name": "Member name",
+      "affiliation": "Institution",
+      "country": "Country",
+      "placeholder": true
+    },
+    {
+      "name": "Member name",
+      "affiliation": "Institution",
+      "country": "Country",
+      "placeholder": true
+    },
+    {
+      "name": "Member name",
+      "affiliation": "Institution",
+      "country": "Country",
+      "placeholder": true
+    }
+  ],
+  "logos": [
+    {
+      "file": "gema-logo.webp",
+      "name": "GEMA, Global Emergency Medicine Academy"
+    }
+  ]
+}
