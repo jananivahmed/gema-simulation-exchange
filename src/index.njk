@@ -4,30 +4,36 @@ title: GEMA Simulation in Practice
 bodyClass: is-home
 ---
 <section class="masthead">
-  <div class="wrap masthead__grid">
-    <div>
-      <p class="kicker">A publication of {{ site.name }}</p>
-      <h1 class="masthead__title">{{ site.publication }}</h1>
-      <p class="masthead__intro">GEMA Simulation in Practice publishes firsthand accounts from emergency care educators about simulations they have run, the decisions that shaped them, and what they learned from teaching them.</p>
-      <p class="actions">
-        <a class="btn btn--primary" href="/in-practice/">Read the reports</a>
-        <a class="btn" href="/in-practice/submit/">Submit a report</a>
-      </p>
-    </div>
-    {%- set latest = collections.reports | first %}
-    {%- if latest %}
-    {%- set lfmt = latest.data.format | formatInfo %}
-    <aside class="masthead__latest" aria-label="Latest report">
-      <p class="kicker">Latest report</p>
-      <a href="{{ latest.url }}">{{ latest.data.title }}</a>
-      <p class="meta">{{ lfmt.name }} · <time datetime="{{ latest.date | isoDate }}">{{ latest.date | readableDate }}</time></p>
-    </aside>
-    {%- endif %}
+  <div class="wrap">
+    <h1 class="masthead__title">{{ site.publication }}</h1>
+    <p class="masthead__intro">Emergency care educators share what they taught, why they designed it that way, and what happened when they tried it.</p>
+    <p class="actions">
+      <a class="btn btn--primary" href="/in-practice/">Read the reports</a>
+      <a class="btn" href="/in-practice/submit/">Submit a report</a>
+    </p>
   </div>
+</section>
+
+<section class="wrap section" aria-labelledby="recent-h">
+  <div class="section__head">
+    <h2 id="recent-h">Recent reports</h2>
+    <a class="more" href="/in-practice/">All reports</a>
+  </div>
+  {%- set recent = collections.reports | head(6) %}
+  {%- if recent.length %}
+  <div class="cards">
+    {%- for item in recent %}{% include "partials/report-card.njk" %}{% endfor %}
+  </div>
+  {%- else %}
+  <p class="empty">The first reports are in editorial review and will appear here when published.</p>
+  {%- endif %}
+</section>
+
+<section class="mapband" aria-labelledby="map-h">
   {%- set places = collections.reports | reportsByCountry %}
   {%- if places.length %}
   <div class="wrap worldmap" data-worldmap>
-    <h2 class="worldmap__title">Where the reports come from</h2>
+    <h2 class="worldmap__title" id="map-h">Where the reports come from</h2>
     {% worldMap collections.reports %}
     <div class="worldmap__panel" data-panel aria-live="polite">
       <p class="worldmap__hint">Select a pin to see the reports from that country.</p>
@@ -49,21 +55,6 @@ bodyClass: is-home
       </ul>
     </details>
   </div>
-  {%- endif %}
-</section>
-
-<section class="wrap section" aria-labelledby="recent-h">
-  <div class="section__head">
-    <h2 id="recent-h">Recent reports</h2>
-    <a class="more" href="/in-practice/">All reports</a>
-  </div>
-  {%- set recent = collections.reports | head(6) %}
-  {%- if recent.length %}
-  <div class="cards">
-    {%- for item in recent %}{% include "partials/report-card.njk" %}{% endfor %}
-  </div>
-  {%- else %}
-  <p class="empty">The first reports are in editorial review and will appear here when published.</p>
   {%- endif %}
 </section>
 
