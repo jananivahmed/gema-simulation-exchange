@@ -12,9 +12,6 @@
 </head>
 <body class="{{ bodyClass }}">
   <a class="skip" href="#main">Skip to content</a>
-  {% if site.previewMode %}
-  <div class="preview-bar" role="note">Design preview. Entries marked “Sample” are illustrative and will not appear at launch.</div>
-  {% endif %}
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="site-name" href="/">{% if site.logo %}<img class="site-logo" src="{{ site.logo.file }}" width="{{ site.logo.width }}" height="{{ site.logo.height }}" alt="GEMA"><span class="site-name__rest">Simulation Exchange</span>{% else %}{{ site.name }}{% endif %}</a>
