@@ -314,3 +314,9 @@ p, ul, ol { margin: 0 0 1rem; }
 .mapband .worldmap__title { font-family: var(--reading); font-style: normal; font-weight: 400; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: 0; color: var(--hero-ink); }
 .mapband > .wrap { width: min(var(--wrap) - 3rem, 100% - 2 * clamp(1rem, 4vw, 1.5rem)); padding-inline: 0; }
 .masthead { padding-block: clamp(1.75rem, 5vw, 3rem); }
+/* About: numbered objectives, approach text, leadership intro */
+.goal-bars { counter-reset: goal; }
+.goal-bars > li { counter-increment: goal; }
+.goal-bars > li::before { content: counter(goal); display: block; font-family: var(--reading); font-size: 1.75rem; line-height: 1; color: var(--md-sys-color-on-surface-variant); margin-bottom: .5rem; }
+.about .approach, .about .section-intro { max-width: var(--measure); }
+.about .approach a { color: var(--md-sys-color-on-surface); }

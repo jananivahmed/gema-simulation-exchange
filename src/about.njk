@@ -9,11 +9,11 @@ permalink: /about/
   <header class="page-head">
     {% if site.previewMode %}<p class="draft-flag">Draft page. Wording and member details are for review.</p>{% endif %}
     <h1>About the {{ site.group }}</h1>
-    <p class="lede">The {{ site.group }} brings together emergency care educators who teach with simulation in many different clinical, educational, and geographic settings. We believe the practical knowledge educators build in their own settings is worth sharing, and that simulation in global emergency care gets better when we build on one another’s work.</p>
+    <p class="lede">The {{ site.group }} brings together emergency care educators who teach with simulation across diverse clinical, educational, and geographic settings. We believe the practical knowledge educators develop in their own settings is worth sharing, and that simulation in global emergency care can advance when educators learn from and build on one another’s work.</p>
   </header>
 
   <h2>Objectives</h2>
-  <ol class="goal-bars">
+  <ol class="goal-bars" role="list">
     <li>
       <h3>Learn from simulation practice across settings</h3>
       <p>Create a space for educators in the global emergency care community to share their experiences and learn from one another’s design decisions, successes, and challenges.</p>
@@ -28,7 +28,15 @@ permalink: /about/
     </li>
   </ol>
 
-  <h2>Working group members</h2>
+  <h2>Our approach</h2>
+  <div class="approach">
+    <p>The working group is taking a phased approach to achieving these objectives, beginning with <a href="/in-practice/">{{ site.publication }}</a>, an editorially reviewed series of practice reports that captures the experiences and practical expertise of simulation educators across settings.</p>
+    <p>Through this initiative, we aim to build a community of educators who share their work, learn from one another, and identify opportunities for further collaboration.</p>
+    <p>Future activities, including the development of shared educational resources and collaborative research, will be informed by the needs, experiences, and interests of this community.</p>
+  </div>
+
+  <h2>Leadership</h2>
+  <p class="section-intro">The leadership team guides the strategic direction of the working group and oversees the development of its initiatives.</p>
   {%- if shownMembers.length %}
   <ul class="members">
     {%- for m in shownMembers %}
@@ -46,8 +54,9 @@ permalink: /about/
 
   <h2>Get involved</h2>
   <ul class="checklist">
-    <li><a href="/in-practice/submit/">Submit a report</a> about a simulation you have run, a tool you built, or a teaching adaptation you tried.</li>
-    <li><a href="/in-practice/">Read the reports</a> and follow new ones through the <a href="/feed.xml">news feed</a>.</li>
+    <li><a href="/in-practice/submit/">Submit a report</a> about a simulation you have run, a tool you have developed, or a teaching adaptation you have tried.</li>
+    <li><a href="/in-practice/">Read the reports</a> and follow new contributions through the <a href="/feed.xml">news feed</a>.</li>
+    <li>{% if site.contactUrl %}<a href="{{ site.contactUrl }}">Connect with the working group</a>{% else %}Connect with the working group{% endif %} if you are interested in contributing to our editorial activities or future collaborative initiatives.</li>
   </ul>
 
   {%- if about.logos.length %}
