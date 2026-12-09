@@ -14,7 +14,7 @@ eleventyComputed:
   <header class="page-head">
     <p class="kicker"><a href="/in-practice/">{{ site.publication }}</a></p>
     <h1>{% if current.slug %}{{ current.name }}{% else %}Practice reports{% endif %}</h1>
-    {% if current.slug %}<p class="lede">{{ current.short }}</p>{% endif %}
+    <p class="lede">{% if current.slug %}{{ current.short }}{% else %}Learning from one another through shared innovations, experiences, and lessons from global emergency care simulation.{% endif %}</p>
   </header>
 
   <nav class="filters" aria-label="Filter by submission format">
